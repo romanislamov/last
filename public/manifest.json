@@ -1,0 +1,25 @@
+{
+  "name": "CyberMoon Games - Indie Game Studio",
+  "short_name": "CyberMoon",
+  "description": "Discover unique indie games crafted with heart and edge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0c10",
+  "theme_color": "#0c0c10",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [
+    {
+      "src": "/game1.png",
+      "type": "image/png",
+      "sizes": "1280x720"
+    }
+  ]
+}

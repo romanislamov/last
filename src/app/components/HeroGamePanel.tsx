@@ -28,7 +28,7 @@ export default function HeroGamePanel({
   if (isHeroPanel) {
     return (
       <div className="flex flex-col lg:flex-row w-full h-[50vh] lg:h-[70vh]">
-        <div className="w-full lg:w-2/3 xl:w-3/4 relative order-1 lg:order-none">
+        <div className="w-full lg:w-2/3 xl:w-3/4 relative order-1 lg:order-none rounded-md overflow-hidden">
           <Link
             href={`/${game.slug}`}
             className="block w-full h-full focus:outline-none"
@@ -40,26 +40,22 @@ export default function HeroGamePanel({
               fill
               style={{
                 objectFit: 'contain',
-                objectPosition: 'center center'
+                objectPosition: 'center center',
               }}
               priority
               sizes="(min-width: 1280px) 75vw, (min-width: 1024px) 66vw, 100vw"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.alt = 'Error loading image. Displaying fallback.';
-              }}
             />
           </Link>
         </div>
-        <div className="w-full lg:w-1/3 xl:w-1/4 flex flex-col order-2 lg:order-none p-6 sm:p-8 md:p-10">
+        <div className="w-full lg:w-1/3 xl:w-1/4 flex flex-col order-2 lg:order-none p-6 sm:p-8 md:p-10 bg-white/5 rounded-md border border-white/10">
           <div className="flex flex-col h-full justify-between">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6 tracking-wide">
                 {game.title.toUpperCase()}
               </h2>
               <Link
                 href={`/${game.slug}`}
-                className="inline-block border-2 border-white font-bold py-3 px-8 rounded-none hover:bg-white hover:text-black transition-colors duration-300 text-sm tracking-wider"
+                className="inline-block border border-white/80 font-semibold py-2.5 px-7 rounded-md hover:bg-white hover:text-black transition-colors duration-300 text-sm tracking-wider"
               >
                 More
               </Link>
@@ -71,10 +67,8 @@ export default function HeroGamePanel({
                     <button
                       key={index}
                       onClick={() => onDotClick && onDotClick(index)}
-                      className={`w-4 h-4 rounded-full transition-colors duration-300 focus:outline-none ${
-                        currentIndex === index
-                          ? 'bg-white'
-                          : 'bg-neutral-600 hover:bg-neutral-400'
+                      className={`w-3.5 h-3.5 rounded-full transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                        currentIndex === index ? 'bg-white' : 'bg-neutral-600 hover:bg-neutral-400'
                       }`}
                       aria-label={`View item ${index + 1}`}
                       disabled={!onDotClick && currentIndex !== index}
@@ -90,18 +84,14 @@ export default function HeroGamePanel({
   }
   return (
     <div
-      className={`$${
-        isLargeScreen
-          ? 'hidden lg:block space-y-8 lg:pl-8'
-          : 'lg:hidden space-y-6 mt-4'
+      className={`${
+        isLargeScreen ? 'hidden lg:block space-y-8 lg:pl-8' : 'lg:hidden space-y-6 mt-4'
       }`}
     >
       <div className="space-y-6">
         <div className="space-y-2">
           <h2
-            className={`text-3xl ${
-              isLargeScreen ? 'lg:text-4xl' : ''
-            } font-bold ${
+            className={`text-3xl ${isLargeScreen ? 'lg:text-4xl' : ''} font-bold ${
               isLargeScreen ? 'text-white' : 'text-sky-300'
             }`}
           >
@@ -109,9 +99,7 @@ export default function HeroGamePanel({
           </h2>
         </div>
         <div className="space-y-4">
-          <p className="text-white text-sm lg:text-base leading-relaxed">
-            {game.description}
-          </p>
+          <p className="text-white text-sm lg:text-base leading-relaxed">{game.description}</p>
           <p className="text-white text-sm lg:text-base leading-relaxed">
             {game.detailedDescription}
           </p>
