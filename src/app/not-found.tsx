@@ -25,9 +25,9 @@ export default function NotFound() {
         <h1 className="mb-3 text-6xl md:text-8xl font-bold tracking-tight text-sky-400">404</h1>
         <h2 className="mb-4 text-2xl md:text-3xl font-semibold">Game Not Found</h2>
         <p className="mb-8 text-gray-300 max-w-lg mx-auto text-base md:text-lg leading-relaxed">
-          Looks like this level doesn't exist yet. Maybe it's still in development? 
+          Looks like this level doesn&apos;t exist yet. Maybe it&apos;s still in development? 
           <br />
-          <span className="text-gray-400 text-sm">Don't worry, we've got plenty of other adventures waiting for you!</span>
+          <span className="text-gray-400 text-sm">Don&apos;t worry, we&apos;ve got plenty of other adventures waiting for you!</span>
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">

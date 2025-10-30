@@ -35,7 +35,7 @@ const AboutUs = () => {
               gamers</span>.
             </p>
             <p>
-              Built by a growing team of volunteers who love the craft, we're always seeking
+              Built by a growing team of volunteers who love the craft, we&apos;re always seeking
               fresh ideas and collaborators who share our passion for creating memorable gaming experiences.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/10">
@@ -68,7 +68,7 @@ const AboutUs = () => {
             <h2 className="text-3xl md:text-4xl font-bold tracking-wide">Get In Touch</h2>
           </div>
           <p className="mb-6 text-sm leading-relaxed text-gray-200 md:text-base">
-            We're open to partnerships and proposals. Reach out and we'll respond quickly.
+            We&apos;re open to partnerships and proposals. Reach out and we&apos;ll respond quickly.
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-lg bg-white/5 border border-white/10">
             <span className="text-sm text-gray-300 font-medium">Email:</span>

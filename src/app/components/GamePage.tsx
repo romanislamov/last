@@ -136,9 +136,9 @@ const FullscreenModal = ({
   imageSrc: string | null;
   onClose: () => void;
 }) => {
-  if (!imageSrc) return null;
-
+  // Hooks must be called unconditionally
   useEffect(() => {
+    if (!imageSrc) return;
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -153,6 +153,8 @@ const FullscreenModal = ({
       document.body.style.overflow = '';
     };
   }, [onClose]);
+
+  if (!imageSrc) return null;
 
   return (
     <div
