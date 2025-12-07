@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import LoadingSpinner from './LoadingSpinner';
 
 // Types
 interface Game {
@@ -234,28 +233,10 @@ export default function GamePage({
   mainImageAlt: string;
 }) {
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const otherGames = ALL_GAMES.filter((game) => game.slug !== currentGameSlug);
-
-  useEffect(() => {
-    // Simulate loading time for better UX
-    const timer = setTimeout(() => setIsLoading(false), 500);
-    return () => clearTimeout(timer);
-  }, []);
 
   const openFullscreen = (src: string) => setFullscreenImage(src);
   const closeFullscreen = () => setFullscreenImage(null);
-
-  if (isLoading) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-12 text-white sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-8">
-          <LoadingSpinner size="lg" />
-          <p className="text-gray-300">Loading game details...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 text-white sm:px-6 lg:px-8">

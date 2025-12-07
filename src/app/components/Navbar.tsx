@@ -37,18 +37,17 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 z-30 border-b transition-all duration-300 ${
-        isScrolled
+      className={`sticky top-0 z-30 border-b transition-all duration-300 ${isScrolled
           ? 'border-white/20 backdrop-blur-md supports-[backdrop-filter]:bg-black/50 shadow-lg'
           : 'border-white/10 backdrop-blur supports-[backdrop-filter]:bg-black/30'
-      }`}
+        }`}
       role="navigation"
       aria-label="Primary"
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link 
-          href="/" 
-          className="group inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-black rounded-md transition-transform hover:scale-105 active:scale-95"
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-2 focus:outline-none rounded-md transition-transform hover:scale-105 active:scale-95"
           onClick={closeMobileMenu}
         >
           <span className="relative flex h-7 w-7 items-center justify-center rounded-md bg-white/10 group-hover:bg-white/20 transition-colors">
@@ -58,25 +57,21 @@ export default function Navbar() {
             CyberMoon
           </span>
         </Link>
-        
+
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-6 text-sm text-gray-300 md:flex">
           {navLinks.map((l) => {
             const isActive = pathname === l.href;
             return (
-              <Link 
+              <Link
                 key={l.href}
-                href={l.href} 
-                className={`relative px-2 py-1 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-black rounded-md ${
-                  isActive
+                href={l.href}
+                className={`relative px-2 py-1 transition-colors duration-200 focus:outline-none rounded-md ${isActive
                     ? 'text-white font-semibold'
                     : 'hover:text-white'
-                }`}
+                  }`}
               >
                 {l.label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-400 rounded-full" />
-                )}
               </Link>
             );
           })}
@@ -84,7 +79,7 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-black rounded-md transition-colors"
+          className="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none rounded-md transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle mobile menu"
           aria-expanded={isMobileMenuOpen}
@@ -97,9 +92,8 @@ export default function Navbar() {
       {/* Mobile Navigation */}
       <div
         id="mobile-menu"
-        className={`md:hidden border-t border-white/10 bg-black/50 backdrop-blur transition-all duration-300 overflow-hidden ${
-          isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        }`}
+        className={`md:hidden border-t border-white/10 bg-black/50 backdrop-blur transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          }`}
       >
         <div className="px-4 py-4 space-y-2">
           {navLinks.map((l) => {
@@ -108,11 +102,10 @@ export default function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`block px-3 py-2 text-sm rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-sky-400 ${
-                  isActive
-                    ? 'text-white bg-white/10 font-semibold border-l-2 border-sky-400'
+                className={`block px-3 py-2 text-sm rounded-md transition-colors duration-200 focus:outline-none ${isActive
+                    ? 'text-white bg-white/10 font-semibold'
                     : 'text-gray-300 hover:text-white hover:bg-white/10'
-                }`}
+                  }`}
                 onClick={closeMobileMenu}
               >
                 {l.label}
